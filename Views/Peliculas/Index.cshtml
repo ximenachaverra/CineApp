@@ -1,0 +1,98 @@
+﻿@model IEnumerable<CineApp.Models.Pelicula>
+@{
+    ViewData["Title"] = "Mostrar películas";
+    int paginaActual = ViewBag.PaginaActual ?? 1;
+    int totalPaginas = ViewBag.TotalPaginas ?? 1;
+    string filtro = ViewBag.Filtro ?? "";
+}
+
+<h2 class="mb-3">Cartelera</h2>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input class="form-control" type="text" name="filtro" value="@filtro" placeholder="Buscar por título o género" />
+        <button class="btn btn-outline-secondary">Buscar</button>
+    </div>
+</form>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    @foreach (var p in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <img src="@p.PosterUrl" class="card-img-top" style="height:360px; object-fit:cover;" alt="@p.Titulo" />
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@p.Titulo</h5>
+                    <p class="card-text text-truncate" style="max-height:4.5rem;">@p.Sinopsis</p>
+                    <p class="mb-1"><strong>Director:</strong> @p.Director</p>
+                    <p class="mb-1"><strong>Género:</strong> @p.Genero</p>
+
+                    <div class="mt-auto">
+                        <form class="calificar-form d-flex gap-2 align-items-center" data-pelicula="@p.Id" onsubmit="return false;">
+                            <select class="form-select form-select-sm w-auto puntaje" name="puntaje">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3" selected>3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                            <button class="btn btn-primary btn-sm btn-calificar">Calificar</button>
+                        </form>
+
+                        <div class="mt-2 small text-muted">
+                            @{
+                                if (p.Calificaciones != null && p.Calificaciones.Any())
+                                {
+                                    var promedio = p.Calificaciones.Average(c => (double)c.Puntaje);
+                                    <span>Promedio: @String.Format("{0:0.0}", promedio) ★</span>
+                                    ;
+                                }
+                                else
+                                {
+                                    <span>Sin calificaciones</span>
+                                    ;
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<nav class="mt-4">
+    <ul class="pagination">
+        @for (int i = 1; i <= totalPaginas; i++)
+        {
+            <li class="page-item @(i == paginaActual ? "active" : "")">
+                <a class="page-link" href="@Url.Action("Index", new { pagina = i, filtro = filtro })">@i</a>
+            </li>
+        }
+    </ul>
+</nav>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script>
+        $(function(){
+            $('.btn-calificar').on('click', async function(e){
+                e.preventDefault();
+                var form = $(this).closest('.calificar-form');
+                var peliculaId = form.data('pelicula');
+                var puntaje = form.find('.puntaje').val();
+
+                try {
+                    const resp = await $.post('@Url.Action("Calificar", "Peliculas")', { peliculaId: peliculaId, puntaje: puntaje });
+                    if (resp && resp.success) {
+                        // opcional: actualizar el texto del promedio o recargar la página
+                        location.reload();
+                    }
+                } catch (err) {
+                    alert('Error al enviar la calificación.');
+                }
+            });
+        });
+    </script>
+}

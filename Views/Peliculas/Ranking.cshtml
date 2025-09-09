@@ -1,0 +1,49 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Ranking - Top 5";
+}
+
+<h2>Ranking - Top 5</h2>
+
+<table class="table">
+    <thead><tr><th>#</th><th>Título</th><th>Género</th><th>Promedio</th><th>Votos</th></tr></thead>
+    <tbody>
+        @for (int i = 0; i < Model.Count(); i++)
+        {
+            var item = Model.ElementAt(i);
+            <tr>
+                <td>@(i + 1)</td>
+                <td>@item.Pelicula.Titulo</td>
+                <td>@item.Pelicula.Genero</td>
+                <td>@String.Format("{0:0.0}", item.Promedio) ★</td>
+                <td>@item.Votos</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<canvas id="rankingChart" height="120"></canvas>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const labels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(x => (string)x.Pelicula.Titulo)));
+        const data = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Select(x => (double)x.Promedio)));
+
+        const ctx = document.getElementById('rankingChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [{
+                    label: 'Promedio',
+                    data
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true, max: 5 } }
+            }
+        });
+    </script>
+}

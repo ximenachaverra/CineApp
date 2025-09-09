@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineApp", "CineApp.csproj", "{D8766A1A-0C61-45D3-BCD1-A52C60A735FF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D8766A1A-0C61-45D3-BCD1-A52C60A735FF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D8766A1A-0C61-45D3-BCD1-A52C60A735FF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D8766A1A-0C61-45D3-BCD1-A52C60A735FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D8766A1A-0C61-45D3-BCD1-A52C60A735FF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A73AB903-6E3D-4477-9101-E95B2C7CAF89}
+	EndGlobalSection
+EndGlobal
